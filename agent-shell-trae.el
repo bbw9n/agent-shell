@@ -63,6 +63,7 @@ Returns an agent configuration alist using `agent-shell-make-agent-config'."
    :buffer-name "Trae"
    :shell-prompt "Trae> "
    :shell-prompt-regexp "Trae> "
+   :icon-name "trae.png"
    :welcome-function #'agent-shell-trae--welcome-message
    :client-maker (lambda (buffer)
                    (agent-shell-trae-make-client :buffer buffer))
