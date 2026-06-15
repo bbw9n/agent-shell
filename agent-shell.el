@@ -28,7 +28,7 @@
 ;; interact with any agent powered by ACP (Agent Client Protocol).
 ;;
 ;; `agent-shell' currently provides access to Claude Code, Cursor,
-;; CodeBuddy, Gemini CLI, Goose, Codex, OpenCode, Qwen, and Auggie
+;; CodeBuddy, Gemini CLI, Goose, Codex, OpenCode, Qwen, Trae, and Auggie
 ;; amongst other agents.
 ;;
 ;; This package depends on the `acp' package to provide the ACP layer
@@ -78,6 +78,7 @@
 (require 'agent-shell-project)
 (require 'agent-shell-qwen)
 (require 'agent-shell-styles)
+(require 'agent-shell-trae)
 (require 'agent-shell-usage)
 (require 'agent-shell-worktree)
 (require 'agent-shell-ui)
@@ -580,7 +581,8 @@ Goose, Cursor, CodeBuddy, Auggie, and others."
         (agent-shell-mistral-make-config)
         (agent-shell-opencode-make-agent-config)
         (agent-shell-pi-make-agent-config)
-        (agent-shell-qwen-make-agent-config)))
+        (agent-shell-qwen-make-agent-config)
+        (agent-shell-trae-make-agent-config)))
 
 (defcustom agent-shell-agent-configs
   (agent-shell--make-default-agent-configs)
@@ -616,6 +618,7 @@ configuration alist for backwards compatibility."
                  (const :tag "OpenCode" opencode)
                  (const :tag "Pi" pi)
                  (const :tag "Qwen Code" qwen-code)
+                 (const :tag "Trae" trae)
                  (symbol :tag "Custom identifier")
                  (alist :tag "Full configuration (legacy)"
                         :key-type symbol :value-type sexp))

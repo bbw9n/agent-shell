@@ -162,6 +162,12 @@ npm install -g @qwen-code/qwen-code@latest
 
 See https://github.com/QwenLM/qwen-code for details.
 
+*** Trae
+
+For Trae, install the Trae CLI and ensure the =traecli= executable is available.
+
+See https://docs.trae.cn/cli_agent-client-protocol for ACP setup details.
+
 *** Auggie
 
 For Auggie CLI, install with:
@@ -527,7 +533,7 @@ Huge thanks for /gdindi/ for finding and and describing this in https://github.c
 
 *** Customizing Available Agents
 
-By default, =agent-shell= includes configurations for all supported agents (Claude Agent, Gemini CLI, Codex, Goose, Cursor, CodeBuddy, Qwen Code, and Auggie). You can customize which agents are available through the =agent-shell-agent-configs= variable.
+By default, =agent-shell= includes configurations for all supported agents (Claude Agent, Gemini CLI, Codex, Goose, Cursor, CodeBuddy, Qwen Code, Trae, and Auggie). You can customize which agents are available through the =agent-shell-agent-configs= variable.
 
 ** Usage
 
@@ -551,6 +557,7 @@ Start a specific agent shell session directly:
 - =M-x agent-shell-kiro-start-agent= - Start a Kiro CLI agent session
 - =M-x agent-shell-mistral-start-vibe= - Start a Mistral Vibe agent session
 - =M-x agent-shell-qwen-start= - Start a Qwen Code agent session
+- =M-x agent-shell-trae-start-agent= - Start a Trae agent session
 - =M-x agent-shell-droid-start-agent= - Start a Factory Droid agent session
 - =M-x agent-shell-pi-start-agent= - Start a Pi coding agent session
 
@@ -833,6 +840,8 @@ always go to Evil modes if you need to with ~C-z~).
 | agent-shell-thought-process-expand-by-default | Whether thought process sections should be expanded by default.                 |
 | agent-shell-thought-process-icon              | Icon displayed during the AI’s thought process.                                 |
 | agent-shell-tool-use-expand-by-default        | Whether tool use sections should be expanded by default.                        |
+| agent-shell-trae-acp-command                  | Command and parameters for the Trae CLI client.                                 |
+| agent-shell-trae-environment                  | Environment variables for the Trae CLI client.                                  |
 | agent-shell-transcript-file-path-function     | Function to generate the full transcript file path.                             |
 | agent-shell-ui-mode-hook                      | Hook run after entering or leaving ‘agent-shell-ui-mode’.                       |
 | agent-shell-user-message-expand-by-default    | Whether user message sections should be expanded by default.                    |
@@ -930,6 +939,7 @@ always go to Evil modes if you need to with ~C-z~).
 | RET             | agent-shell-submit                                      | Submit current input.                                                         |
 |                 | agent-shell-toggle                                      | Toggle agent shell display.                                                   |
 |                 | agent-shell-toggle-logging                              | Toggle logging.                                                               |
+|                 | agent-shell-trae-start-agent                            | Start an interactive Trae agent shell.                                        |
 |                 | agent-shell-ui-backward-block                           | Jump to the previous block.                                                   |
 |                 | agent-shell-ui-forward-block                            | Jump to the next block.                                                       |
 |                 | agent-shell-ui-mode                                     | Minor mode for SUI block navigation.                                          |
